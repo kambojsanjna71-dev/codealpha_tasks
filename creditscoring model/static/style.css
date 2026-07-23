@@ -1,0 +1,497 @@
+/* =====================================================
+   CREDIT SCORING DASHBOARD
+   PART 1
+===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #eef3f8;
+    color: #1f2937;
+}
+
+/* ================= HEADER ================= */
+
+.topbar {
+
+    width: 100%;
+
+    height: 78px;
+
+    background: #143d6b;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 0 45px;
+
+    box-shadow: 0 3px 15px rgba(0, 0, 0, .12);
+
+}
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+}
+
+.logo-icon {
+
+    width: 52px;
+
+    height: 52px;
+
+    border-radius: 14px;
+
+    background: white;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 24px;
+
+    box-shadow: 0 6px 15px rgba(0, 0, 0, .15);
+
+}
+
+.logo h2 {
+
+    color: white;
+
+    font-size: 28px;
+
+    font-weight: 700;
+
+}
+
+.logo p {
+
+    color: #d8e5f5;
+
+    font-size: 13px;
+
+    margin-top: 2px;
+
+}
+
+.status {
+
+    background: rgba(255, 255, 255, .12);
+
+    color: white;
+
+    padding: 10px 20px;
+
+    border-radius: 30px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-weight: 600;
+
+}
+
+.dot {
+
+    width: 10px;
+
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: #00e676;
+
+    box-shadow: 0 0 8px #00e676;
+
+}
+
+/* ================= DASHBOARD ================= */
+
+.dashboard {
+
+    width: 95%;
+
+    max-width: 1450px;
+
+    margin: 30px auto;
+
+    display: grid;
+
+    grid-template-columns: 1.1fr .9fr;
+
+    gap: 28px;
+
+}
+
+/* ================= CARD ================= */
+
+.card {
+
+    background: white;
+
+    border-radius: 18px;
+
+    padding: 30px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+
+}
+
+.card h2 {
+
+    color: #143d6b;
+
+    margin-bottom: 25px;
+
+    font-size: 26px;
+
+}
+
+/* ================= FORM ================= */
+
+label {
+
+    display: block;
+
+    margin-top: 16px;
+
+    margin-bottom: 8px;
+
+    font-weight: 600;
+
+    color: #374151;
+
+}
+
+input,
+select {
+
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid #d5d9df;
+
+    border-radius: 10px;
+
+    font-size: 15px;
+
+    transition: .3s;
+
+    background: white;
+
+}
+
+input:focus,
+select:focus {
+
+    outline: none;
+
+    border-color: #2563eb;
+
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, .12);
+
+}
+
+button {
+
+    width: 100%;
+
+    margin-top: 25px;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+button:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 10px 20px rgba(37, 99, 235, .25);
+
+}
+
+/* ================= CHART ================= */
+
+#riskChart {
+
+    width: 100% !important;
+
+    height: 300px !important;
+
+    margin-top: 10px;
+
+}
+
+/* =====================================================
+   CREDIT SCORING DASHBOARD
+   PART 2
+===================================================== */
+
+/* ================= RESULT BOX ================= */
+
+.result-box {
+
+    display: none;
+
+    margin-top: 25px;
+
+    padding: 18px;
+
+    border-radius: 14px;
+
+    font-size: 20px;
+
+    font-weight: 600;
+
+    text-align: center;
+
+    transition: .3s;
+
+}
+
+.result-good {
+
+    background: #ecfdf5;
+
+    color: #15803d;
+
+    border-left: 6px solid #22c55e;
+
+}
+
+.result-bad {
+
+    background: #fef2f2;
+
+    color: #dc2626;
+
+    border-left: 6px solid #ef4444;
+
+}
+
+/* ================= KPI CARDS ================= */
+
+.stats {
+
+    margin-top: 30px;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 18px;
+
+}
+
+.stat-box {
+
+    background: #f8fafc;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 14px;
+
+    padding: 20px;
+
+    text-align: center;
+
+    transition: .3s;
+
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .04);
+
+}
+
+.stat-box:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 10px 20px rgba(0, 0, 0, .08);
+
+}
+
+.stat-box h4 {
+
+    color: #64748b;
+
+    font-size: 14px;
+
+    margin-bottom: 12px;
+
+    font-weight: 600;
+
+}
+
+.stat-box span {
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+    color: #143d6b;
+
+}
+
+/* ================= SCROLLBAR ================= */
+
+::-webkit-scrollbar {
+
+    width: 8px;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: #cbd5e1;
+
+    border-radius: 10px;
+
+}
+
+::-webkit-scrollbar-thumb:hover {
+
+    background: #94a3b8;
+
+}
+
+/* ================= ANIMATIONS ================= */
+
+.card {
+
+    animation: fadeIn .5s ease;
+
+}
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1100px) {
+
+    .dashboard {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .topbar {
+
+        flex-direction: column;
+
+        height: auto;
+
+        padding: 20px;
+
+        gap: 15px;
+
+        text-align: center;
+
+    }
+
+    .logo {
+
+        justify-content: center;
+
+    }
+
+    .stats {
+
+        grid-template-columns: 1fr;
+
+    }
+
+}
+
+@media(max-width:768px) {
+
+    .card {
+
+        padding: 20px;
+
+    }
+
+    .logo h2 {
+
+        font-size: 22px;
+
+    }
+
+    .logo p {
+
+        font-size: 12px;
+
+    }
+
+    button {
+
+        font-size: 15px;
+
+    }
+
+    #riskChart {
+
+        height: 250px !important;
+
+    }
+
+    .stat-box span {
+
+        font-size: 24px;
+
+    }
+
+}
